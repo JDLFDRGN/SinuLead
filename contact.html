@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact - SinuLead</title><meta name="description" content="Get in touch with SinuLead."><meta name="theme-color" content="#0b0c10">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><i></i>Sinu<span>Lead</span></a>
+<button class="menu" aria-label="Menu">Menu</button>
+<nav>
+<a href="index.html">Home</a>
+<a href="index.html#how">How it works</a>
+<a href="about.html">About</a>
+<a href="contact.html" class="on">Contact</a>
+<a class="btn" href="order.html">Order leads</a>
+</nav></div></header>
+<main><div class="wrap">
+<div class="page-title"><h1>Contact us</h1><p>Questions about an order? Send us a message.</p></div>
+<div class="card">
+<form id="cf">
+<label for="n">Your name</label><input id="n" required maxlength="100">
+<label for="e">Your email</label><input id="e" type="email" required maxlength="120">
+<label for="m">Message</label><textarea id="m" rows="5" required maxlength="1000"></textarea>
+<button class="btn" type="submit">Send message</button>
+<p class="note">This opens your email app. Or write to <a href="mailto:hello@sinulead.com"><u>hello@sinulead.com</u></a></p>
+</form></div></div></main>
+<script>
+document.getElementById('cf').addEventListener('submit',function(x){x.preventDefault();
+var b='Name: '+n.value+'\nEmail: '+e.value+'\n\n'+m.value;
+location.href='mailto:hello@sinulead.com?subject='+encodeURIComponent('Message from '+n.value)+'&body='+encodeURIComponent(b)});
+</script>
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="index.html"><i></i>Sinu<span>Lead</span></a><span>We connect you to the right people.</span></div>
+<div><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="order.html">Order leads</a></div>
+<div><b>Legal</b><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms</a></div>
+</div>
+<div class="copy">&copy; 2026 SinuLead. All rights reserved.</div>
+</div></footer>
+<script src="site.js"></script>
+</body></html>
