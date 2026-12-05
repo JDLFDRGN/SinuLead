@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Order Leads - SinuLead</title><meta name="description" content="Order fresh, targeted business leads."><meta name="theme-color" content="#0b0c10">
-<link rel="stylesheet" href="styles.css"></head><body>
+<link rel="icon" href="assets/logo.ico"><link rel="stylesheet" href="styles.css"></head><body>
 <header><div class="wrap">
-<a class="brand" href="index.html"><i></i>Sinu<span>Lead</span></a>
+<a class="brand" href="index.html"><img src="assets/logo-emblem-only.png" alt="SinuLead logo"><span>Sinu<span>Lead</span></span></a>
 <button class="menu" aria-label="Menu">Menu</button>
 <nav>
 <a href="index.html">Home</a>
-<a href="index.html#how">How it works</a>
+<a href="how-it-works.html">How it works</a>
+<a href="services.html">Services</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
 <a class="btn" href="order.html">Order leads</a>
@@ -15,14 +16,17 @@
 <main><div class="wrap">
 <div class="page-title"><h1>Order leads</h1><p>Pick a platform, describe who you want to reach, and we email the list.</p></div>
 <div class="platforms" role="tablist">
-<button type="button" class="plat active" data-platform="maps"><svg viewBox="0 0 24 24"><path fill="#ea4335" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg><span>Google Maps<small>Local businesses</small></span></button>
-<button type="button" class="plat" data-platform="linkedin"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.100 0 2.600 1.300 2.600 3.200V17h-2.400v-3.500c0-.8 0-1.700-1.100-1.700s-1.300.8-1.300 1.700V17H11z"/></svg><span>LinkedIn<small>Decision makers</small></span></button>
-<button type="button" class="plat" data-platform="fbgroups"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#1877f2"/><path fill="#fff" d="M13.5 20v-7h2.300l.4-2.700h-2.700V8.600c0-.8.300-1.300 1.400-1.300h1.400V4.900c-.3 0-1.100-.1-2.100-.1-2.100 0-3.500 1.300-3.500 3.600v2H8.400V13h2.300v7z"/></svg><span>FB Group Members<small>From any group</small></span></button>
-<button type="button" class="plat" data-platform="fbpages"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#1877f2"/><path fill="#fff" d="M6 7h12v2H6zm0 4h12v2H6zm0 4h8v2H6z"/></svg><span>FB Pages<small>By niche &amp; location</small></span></button>
+<button type="button" class="plat active" data-platform="maps"><span class="plat-ico"><svg viewBox="0 0 24 24"><defs><clipPath id="gmp"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/></clipPath></defs><g clip-path="url(#gmp)"><path fill="#EA4335" d="M4 1h8v7H4z"/><path fill="#4285F4" d="M12 1h8v7h-8z"/><path fill="#FBBC04" d="M4 8h8v7H4z"/><path fill="#34A853" d="M12 8h8v15h-8z"/><path fill="#34A853" d="M4 15h8v8H4z"/></g><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg></span><span>Google Maps<small>Local businesses</small></span></button>
+<button type="button" class="plat" data-platform="linkedin"><span class="plat-ico"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.1 0 2.6 1.3 2.6 3.2V17h-2.4v-3.5c0-.8 0-1.7-1.1-1.7s-1.3.8-1.3 1.7V17H11z"/></svg></span><span>LinkedIn<small>Decision makers</small></span></button>
+<button type="button" class="plat" data-platform="facebook"><span class="plat-ico"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="12" fill="#1877f2"/><path fill="#fff" d="M13.5 20v-7h2.3l.4-2.7h-2.7V8.6c0-.8.3-1.3 1.4-1.3h1.4V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2H8.4V13h2.3v7z"/></svg></span><span>Facebook<small>Groups &amp; pages</small></span></button>
 </div>
 <div class="card">
 <form id="orderForm" novalidate autocomplete="on">
 <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="sub-tabs" id="fb-sub" role="tablist" hidden>
+<button type="button" class="sub-tab active" data-sub="fbgroups">Group Members</button>
+<button type="button" class="sub-tab" data-sub="fbpages">Business Pages</button>
+</div>
 <div class="group" id="g-maps">
 <label for="businessType">Business Type</label><input id="businessType" name="businessType" placeholder="e.g. Restaurants, Dentists" maxlength="200" required>
 <label for="m-location">Location</label><input id="m-location" name="location" placeholder="e.g. Manila, Philippines" maxlength="200" required></div>
@@ -46,22 +50,25 @@
 <div class="m-icon" id="m-icon"></div><h2 id="m-title"></h2><p id="m-text"></p><button type="button" id="m-close">OK</button></div></div>
 <script>
 var APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbzxpCr8wmOAKIeoh7LapvH2silcQVT31oJCLqwY8o1tZTkQ8RkyLWFJHrglPP5BzyBPPg/exec';
-var MAX_LEADS=100,platform='maps';
+var MAX_LEADS=100,mainPlatform='maps',fbSub='fbgroups',platform='maps';
 function g(id){return document.getElementById(id)}
-var form=g('orderForm'),btn=g('btn'),overlay=g('overlay'),leads=g('leadsCount');
+var form=g('orderForm'),btn=g('btn'),overlay=g('overlay'),leads=g('leadsCount'),fbSubBar=g('fb-sub');
 var groups={maps:g('g-maps'),linkedin:g('g-linkedin'),fbgroups:g('g-fbgroups'),fbpages:g('g-fbpages')};
-var tabs=document.querySelectorAll('.plat');
+var tabs=document.querySelectorAll('.plat'),subTabs=document.querySelectorAll('.sub-tab');
 var ICONS={ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg>',err:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 function showModal(t,title,text){g('m-icon').className='m-icon '+t;g('m-icon').innerHTML=ICONS[t];g('m-title').textContent=title;g('m-text').textContent=text;overlay.classList.add('show');g('m-close').focus()}
 function hideModal(){overlay.classList.remove('show')}
 g('m-close').onclick=hideModal;
 overlay.addEventListener('click',function(e){if(e.target===overlay)hideModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hideModal()});
-function setPlatform(p){platform=p;
-Object.keys(groups).forEach(function(k){var on=k===p;groups[k].hidden=!on;groups[k].querySelectorAll('input').forEach(function(i){i.disabled=!on})});
-tabs.forEach(function(t){t.classList.toggle('active',t.dataset.platform===p)})}
-tabs.forEach(function(t){t.onclick=function(){setPlatform(t.dataset.platform)}});
-setPlatform('maps');
+function syncGroups(){platform=mainPlatform==='facebook'?fbSub:mainPlatform;
+fbSubBar.hidden=mainPlatform!=='facebook';
+Object.keys(groups).forEach(function(k){var on=k===platform;groups[k].hidden=!on;groups[k].querySelectorAll('input').forEach(function(i){i.disabled=!on})});
+tabs.forEach(function(t){t.classList.toggle('active',t.dataset.platform===mainPlatform)});
+subTabs.forEach(function(t){t.classList.toggle('active',t.dataset.sub===fbSub)})}
+tabs.forEach(function(t){t.onclick=function(){mainPlatform=t.dataset.platform;syncGroups()}});
+subTabs.forEach(function(t){t.onclick=function(){fbSub=t.dataset.sub;syncGroups()}});
+syncGroups();
 leads.addEventListener('input',function(){if(leads.value!==''&&Number(leads.value)>MAX_LEADS)leads.value=MAX_LEADS});
 form.addEventListener('submit',function(e){e.preventDefault();
 var fields=Array.prototype.slice.call(groups[platform].querySelectorAll('input')).concat([leads,g('email')]);
@@ -80,11 +87,19 @@ showModal('ok','Order received!',"Thanks! We'll send your leads to "+data.email+
 </script>
 <footer><div class="wrap">
 <div class="fgrid">
-<div><a class="brand" href="index.html"><i></i>Sinu<span>Lead</span></a><span>We connect you to the right people.</span></div>
-<div><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="order.html">Order leads</a></div>
-<div><b>Legal</b><a href="about.html#privacy">Privacy</a><a href="about.html#terms">Terms</a></div>
+<div class="fbrand"><a class="brand" href="index.html"><img src="assets/logo-emblem-only.png" alt="SinuLead logo"><span>Sinu<span>Lead</span></span></a><span>We connect you to the right people.</span><a href="mailto:sinuleadph@gmail.com">sinuleadph@gmail.com</a></div>
+<div><b>Services</b><a href="services.html#leads">Lead Generation</a><a href="services.html#automation">Business Automation</a><a href="services.html#custom">Custom Solutions</a></div>
+<div><b>Company</b><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+<div><b>Legal</b><a href="about.html#privacy">Privacy Policy</a><a href="about.html#terms">Terms of Service</a><a href="order.html">Order leads</a></div>
 </div>
-<div class="copy">&copy; 2026 SinuLead. All rights reserved.</div>
+<div class="fbar">
+<div class="socials">
+<a href="#" aria-label="Facebook" title="Facebook" onclick="return false"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.8h2.6l.4-3h-3V8.3c0-.9.3-1.5 1.5-1.5h1.6V4.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z"/></svg></a>
+<a href="#" aria-label="TikTok" title="TikTok" onclick="return false"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.8 4.8 0 0 1 15.2 2h-3.1v13.6a2.8 2.8 0 0 1-2.8 2.7 2.8 2.8 0 0 1-2.8-2.8 2.8 2.8 0 0 1 2.8-2.8c.3 0 .6 0 .9.1V9.6a6 6 0 0 0-.9-.1 5.9 5.9 0 0 0-5.9 5.9 5.9 5.9 0 0 0 5.9 5.9 5.9 5.9 0 0 0 5.9-5.9V8.4a7.8 7.8 0 0 0 4.6 1.5V6.8a4.8 4.8 0 0 1-3.2-1z"/></svg></a>
+<a href="#" aria-label="YouTube" title="YouTube" onclick="return false"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg></a>
+</div>
+<div class="flegal"><span>&copy; 2026 SinuLead. All rights reserved.</span><a href="about.html#privacy">Privacy Policy</a><a href="about.html#terms">Terms of Service</a></div>
+</div>
 </div></footer>
 <script src="site.js"></script>
 </body></html>
