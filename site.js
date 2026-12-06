@@ -373,3 +373,58 @@ mountBot('svc-bot-chat','svc-bot-type',[
     document.addEventListener('visibilitychange',function(){var b=root.getBoundingClientRect();document.hidden?stop():(b.top<innerHeight&&b.bottom>0&&play())});
   }else play();
 })();
+
+/* Home page motion: scroll-in reveals (staggered within each batch) and the hero number count-up */
+(function(){
+  var root=document.documentElement;
+  var B=document.body.classList,pg=B.contains('hiw'),sv=B.contains('sv');
+  if(!root.classList.contains('js-anim')||!(pg||sv||B.contains('home')))return;
+  var c=document.querySelectorAll('.hero-meta b[data-count]');
+  c.forEach(function(el){
+    var end=+el.dataset.count,t0=null;
+    el.textContent='0';
+    function tick(t){
+      if(t0===null)t0=t;
+      var k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);
+      el.textContent=Math.round(end*e);
+      if(k<1)requestAnimationFrame(tick);
+    }
+    setTimeout(function(){requestAnimationFrame(tick)},1150);
+  });
+  if(!('IntersectionObserver'in window))return;
+  var items=document.querySelectorAll(sv?'.cta-band h2,.cta-band p,.cta-band .cta':pg?'.faq details,.sec .s-title,.cta-band h2,.cta-band p,.cta-band .cta':'.s-title,.s-sub,.split-head .tl-link,.pv-tabs,.pv-fields,.pv-win,.pv-cta,.bx,.cmp-row,.cta-band h2,.cta-band p,.cta-band .cta-ticks,.cta-band .cta');
+  var io=new IntersectionObserver(function(es){
+    var n=0;
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);
+      el.style.transitionDelay=(n++*90)+'ms';
+      el.classList.add('in');
+      setTimeout(function(){el.classList.remove('rv','in');el.style.transitionDelay=''},1500+n*90);   // hand hover styles back to the original rules
+    });
+  },{threshold:.15,rootMargin:'0px 0px -5% 0px'});
+  items.forEach(function(el){el.classList.add('rv');io.observe(el)});
+})();
+
+/* How it works motion: each step reveals as it arrives, and the timeline line fills as you scroll */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll('.hiw .steps .step')),wrap=document.querySelector('.hiw .steps');
+  if(!wrap||!document.documentElement.classList.contains('js-anim'))return;
+  if(!('IntersectionObserver'in window)){steps.forEach(function(s){s.classList.add('in')});return}
+  if(window.scrollY<60){wrap.classList.add('boot');setTimeout(function(){wrap.classList.remove('boot')},3200)}   // first step waits for the headline
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -4% 0px'});
+  steps.forEach(function(s){io.observe(s)});
+  var tick=false;
+  function fill(){tick=false;var r=wrap.getBoundingClientRect(),p=(innerHeight*.5-r.top-30)/(r.height-60);wrap.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3))}
+  function req(){if(!tick){tick=true;requestAnimationFrame(fill)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fill();
+})();
+
+/* Services motion: each service block reveals as it scrolls into view */
+(function(){
+  var zz=[].slice.call(document.querySelectorAll('.sv .zz'));
+  if(!zz.length||!document.documentElement.classList.contains('js-anim'))return;
+  if(!('IntersectionObserver'in window)){zz.forEach(function(z){z.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  zz.forEach(function(z){io.observe(z)});
+})();

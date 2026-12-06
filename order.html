@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Order Leads - SinuLead</title><meta name="description" content="Order fresh, targeted business leads."><meta name="theme-color" content="#0b0c10">
-<link rel="icon" href="assets/logo.ico"><link rel="stylesheet" href="styles.css"></head><body class="order-page">
+<link rel="icon" href="assets/logo.ico"><link rel="stylesheet" href="styles.css"><script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("js-anim")</script></head><body class="order-page">
 <header><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/logo-emblem-only.png" alt="SinuLead logo"><span>Sinu<span>Lead</span></span></a>
 <button class="menu" aria-label="Menu">Menu</button>
@@ -14,7 +14,7 @@
 <a class="btn" href="order.html">Order leads</a>
 </nav></div></header>
 <main><div class="wrap order-wrap">
-<div class="page-title"><h1>Order leads</h1><p>Pick a platform, describe who you want to reach, and we email the list.</p></div>
+<div class="page-title"><h1 class="split" aria-label="Order leads"><span class="w" aria-hidden="true"><i style="--i:0">Order</i></span> <span class="w" aria-hidden="true"><i style="--i:1">leads</i></span></h1><p>Pick a platform, describe who you want to reach, and we email the list.</p></div>
 <div class="platforms" role="tablist">
 <button type="button" class="plat active" data-platform="maps"><span class="plat-ico"><svg viewBox="0 0 24 24"><defs><clipPath id="gmp"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z"/></clipPath></defs><g clip-path="url(#gmp)"><path fill="#EA4335" d="M4 1h8v7H4z"/><path fill="#4285F4" d="M12 1h8v7h-8z"/><path fill="#FBBC04" d="M4 8h8v7H4z"/><path fill="#34A853" d="M12 8h8v15h-8z"/><path fill="#34A853" d="M4 15h8v8H4z"/></g><circle cx="12" cy="9" r="2.8" fill="#fff"/></svg></span><span>Google Maps<small>Local businesses</small></span></button>
 <button type="button" class="plat" data-platform="linkedin"><span class="plat-ico"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.3-1.2 2.1 0 2.6 1.3 2.6 3.2V17h-2.4v-3.5c0-.8 0-1.7-1.1-1.7s-1.3.8-1.3 1.7V17H11z"/></svg></span><span>LinkedIn<small>Decision makers</small></span></button>
@@ -68,18 +68,21 @@ fbSubBar.hidden=mainPlatform!=='facebook';
 Object.keys(groups).forEach(function(k){var on=k===platform;groups[k].hidden=!on;groups[k].querySelectorAll('input').forEach(function(i){i.disabled=!on})});
 tabs.forEach(function(t){t.classList.toggle('active',t.dataset.platform===mainPlatform)});
 subTabs.forEach(function(t){t.classList.toggle('active',t.dataset.sub===fbSub)})}
-tabs.forEach(function(t){t.onclick=function(){mainPlatform=t.dataset.platform;syncGroups()}});
-subTabs.forEach(function(t){t.onclick=function(){fbSub=t.dataset.sub;syncGroups()}});
+tabs.forEach(function(t){t.onclick=function(){if(mainPlatform!==t.dataset.platform)document.body.classList.add('ready');mainPlatform=t.dataset.platform;syncGroups()}});
+subTabs.forEach(function(t){t.onclick=function(){if(fbSub!==t.dataset.sub)document.body.classList.add('ready');fbSub=t.dataset.sub;syncGroups()}});
 syncGroups();
-leads.addEventListener('input',function(){if(leads.value!==''&&Number(leads.value)>MAX_LEADS)leads.value=MAX_LEADS});
+(function(){var c=document.querySelector('.card');if(!document.documentElement.classList.contains('js-anim')||!c||!matchMedia('(hover:hover)').matches)return;c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true})})();
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+leads.addEventListener('animationend',function(){leads.classList.remove('shake')});
+leads.addEventListener('input',function(){if(leads.value!==''&&Number(leads.value)>MAX_LEADS){leads.value=MAX_LEADS;shake(leads)}});
 form.addEventListener('submit',function(e){e.preventDefault();
 var fields=Array.prototype.slice.call(groups[platform].querySelectorAll('input')).concat([leads,g('email')]);
-for(var i=0;i<fields.length;i++){if(!fields[i].checkValidity()){fields[i].reportValidity();return}}
+for(var i=0;i<fields.length;i++){if(!fields[i].checkValidity()){shake(fields[i]);fields[i].reportValidity();return}}
 var data={platform:platform,website:g('website').value};
 fields.forEach(function(f){data[f.name]=f.value.trim()});
 var n=Number(data.leadsCount);
 if(!n||n<1||n>MAX_LEADS||Math.floor(n)!==n){showModal('err','Check your order','Number of leads must be a whole number from 1 to '+MAX_LEADS+'.');return}
-btn.disabled=true;btn.textContent='Sending...';
+btn.disabled=true;btn.innerHTML='<span class="spin"></span>Sending...';
 fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),redirect:'follow'})
 .then(function(r){return r.json()})
 .then(function(res){if(!res||!res.ok)throw new Error((res&&res.error)||'Please try again.');
@@ -92,7 +95,7 @@ showModal('ok','Order received!',"Thanks! We'll send your leads to "+data.email+
 <div class="fbrand"><a class="brand" href="index.html"><img src="assets/logo-emblem-only.png" alt="SinuLead logo"><span>Sinu<span>Lead</span></span></a><span>We connect you to the right people.</span><a href="mailto:sinuleadph@gmail.com">sinuleadph@gmail.com</a></div>
 <div><b>Services</b><a href="services.html#leads">Lead Generation</a><a href="services.html#automation">Business Automation</a><a href="services.html#custom">Custom Solutions</a></div>
 <div><b>Company</b><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-<div><b>Legal</b><a href="about.html#privacy">Privacy Policy</a><a href="about.html#terms">Terms of Service</a><a href="order.html">Order leads</a></div>
+<div><b>Get started</b><a href="order.html">Order leads</a></div>
 </div>
 <div class="fbar">
 <div class="socials">
@@ -100,7 +103,7 @@ showModal('ok','Order received!',"Thanks! We'll send your leads to "+data.email+
 <a href="#" aria-label="TikTok" title="TikTok" onclick="return false"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.8 4.8 0 0 1 15.2 2h-3.1v13.6a2.8 2.8 0 0 1-2.8 2.7 2.8 2.8 0 0 1-2.8-2.8 2.8 2.8 0 0 1 2.8-2.8c.3 0 .6 0 .9.1V9.6a6 6 0 0 0-.9-.1 5.9 5.9 0 0 0-5.9 5.9 5.9 5.9 0 0 0 5.9 5.9 5.9 5.9 0 0 0 5.9-5.9V8.4a7.8 7.8 0 0 0 4.6 1.5V6.8a4.8 4.8 0 0 1-3.2-1z"/></svg></a>
 <a href="#" aria-label="YouTube" title="YouTube" onclick="return false"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg></a>
 </div>
-<div class="flegal"><span>&copy; 2026 SinuLead. All rights reserved.</span><a href="about.html#privacy">Privacy Policy</a><a href="about.html#terms">Terms of Service</a></div>
+<div class="flegal"><span>&copy; 2026 SinuLead. All rights reserved.</span></div>
 </div>
 </div></footer>
 <script src="site.js"></script>
