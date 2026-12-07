@@ -66,21 +66,19 @@ var D=[
 ];
 var tiles=document.querySelectorAll('#hiw-pl .pl-logo'),f=document.getElementById('hiw-f'),hd=document.getElementById('hiw-h'),s=document.getElementById('hiw-s'),em=document.getElementById('hiw-em');
 if(!tiles.length||!f||!hd||!s)return;
-var cur=0,timer=null,swap=null;
+var swap=null;
 function ff(l,v){var d=document.createElement('div');d.className='ff';var a=document.createElement('span');a.className='ff-l';a.textContent=l;var b=document.createElement('span');b.className='ff-v';b.textContent=v;d.appendChild(a);d.appendChild(b);return d}
 function render(i){var d=D[i];f.innerHTML='';
 d.f.slice(0,-2).forEach(function(r){f.appendChild(ff(r[0],r[1]))});
 var row=document.createElement('div');row.className='ff-row';d.f.slice(-2).forEach(function(r){row.appendChild(ff(r[0],r[1]))});f.appendChild(row);
 hd.textContent='Your '+d.h+' leads are ready';s.textContent=d.s}
-function show(i,instant){cur=i;
+function show(i,instant){
 tiles.forEach(function(t,k){t.classList.toggle('on',k===i)});
 if(instant){render(i);return}
 f.style.opacity=0;em.style.opacity=0;clearTimeout(swap);
 swap=setTimeout(function(){render(i);f.style.opacity=1;em.style.opacity=1},180)}
-function start(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-clearInterval(timer);timer=setInterval(function(){show((cur+1)%tiles.length)},3200)}
-tiles.forEach(function(t,k){t.addEventListener('click',function(){show(k);start()})});
-show(0,true);start();
+tiles.forEach(function(t,k){t.addEventListener('click',function(){show(k)})});
+show(0,true);
 })();
 </script>
 <script>
